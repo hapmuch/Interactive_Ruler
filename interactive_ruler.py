@@ -781,7 +781,7 @@ class HelpDialog(QDialog):
             "Lines drawn earlier keep the units they were drawn in.\n\n"
             "Use Show bearing on the right of the Units box to add the "
             "forward bearing below the length on new straight-line "
-            "labels, for example (50.0\\u00b0). It is remembered between "
+            "labels, for example (50.0°). It is remembered between "
             "sessions. Path measurements stay length-only, and labels "
             "already saved are never changed."
         )
