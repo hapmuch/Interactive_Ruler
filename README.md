@@ -31,8 +31,10 @@ layer with direction arrows and a length label.
   and line width.
 - **No-CRS warning**: the plugin refuses to measure until the project has
   a CRS, instead of reporting a meaningless length.
-- **Automatic vertex snapping**: ruler points snap to the nearest feature
-  vertex in a visible layer within 10 screen pixels.
+- **Optional vertex snapping**: the **Auto snap** checkbox (unchecked by
+  default) snaps ruler points to the nearest feature vertex in a visible
+  layer within 10 screen pixels. Hidden layers and ruler layers drawn by
+  the plugin are ignored.
 
 ## Requirements
 
@@ -67,9 +69,10 @@ Plugins*), or manually from this repository:
    - **I-Ruler**: press, drag and release.
    - **I-Ruler Path**: click each point, then double-click or press Enter
      to finish.
-   - Ruler points snap automatically to nearby feature vertices in
-     visible layers. The QGIS snap marker shows the target; if no vertex
-     is close enough, the point stays exactly where you clicked.
+   - If **Auto snap** is checked, ruler points snap to nearby feature
+     vertices in visible layers. The QGIS snap marker shows the target;
+     if it is unchecked or no vertex is close enough, the point stays
+     exactly where you clicked.
 4. Pick the theme for the finished line in the popup. The last choice is
    pre-selected, so pressing Enter accepts it.
 5. The measurement is saved in its own layer with a length label.
@@ -91,6 +94,7 @@ theme=...
 label_font_size=...
 line_width=...
 unit_system=...
+auto_snap=...
 ```
 
 The built-in default layer name is `Ruler`. Remove the section or edit the
@@ -117,7 +121,7 @@ the settings reference and troubleshooting.
 
 ## Version
 
-Current version: **1.23**
+Current version: **1.24**
 
 - **1.23** – Added an optional bearing line under the length in saved
   straight-line labels, with one decimal and a real degree symbol,
