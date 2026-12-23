@@ -21,7 +21,7 @@ Features:
    existing lines are never recolored - redraw to change colours
 10. Refuses to measure and warns when the project has no CRS, instead
     of showing a meaningless length
-11. Snaps ruler points to feature vertices in visible layers (10 px)
+11. Optional auto-snap to feature vertices in visible layers (10 px)
 
 Compatible: QGIS 3.x and 4.x (Qt 5 / Qt 6)
 """
@@ -90,9 +90,11 @@ FONT_SIZE_SETTINGS_KEY = "interactive_ruler/label_font_size"
 LINE_WIDTH_SETTINGS_KEY = "interactive_ruler/line_width"
 UNITS_SETTINGS_KEY = "interactive_ruler/unit_system"
 SHOW_BEARING_SETTINGS_KEY = "interactive_ruler/show_bearing"
+AUTO_SNAP_SETTINGS_KEY = "interactive_ruler/auto_snap"
 
 DEFAULT_LAYER_NAME = "Ruler"
 DEFAULT_SHOW_BEARING = True
+DEFAULT_AUTO_SNAP = False
 
 
 
@@ -260,6 +262,18 @@ def current_show_bearing():
 
 def save_show_bearing(show):
     QgsSettings().setValue(SHOW_BEARING_SETTINGS_KEY, bool(show))
+
+
+def current_auto_snap():
+    """Whether new measurements should snap to visible vertices."""
+
+    return QgsSettings().value(
+        AUTO_SNAP_SETTINGS_KEY, DEFAULT_AUTO_SNAP, type=bool
+    )
+
+
+def save_auto_snap(snap):
+    QgsSettings().setValue(AUTO_SNAP_SETTINGS_KEY, bool(snap))
 
 
 def format_distance(dist_m, units=DEFAULT_UNITS):
@@ -967,6 +981,15 @@ class RulerDialog(QDialog):
 
         layout.addWidget(units_box)
 
+        self.auto_snap_check = QCheckBox("Auto snap")
+        self.auto_snap_check.setObjectName("autoSnapCheck")
+        self.auto_snap_check.setToolTip(
+            "Snap ruler points to vertices in visible layers (10 px). "
+            "Hidden layers and ruler layers are ignored"
+        )
+        self.auto_snap_check.setChecked(current_auto_snap())
+        layout.addWidget(self.auto_snap_check)
+
         # -------------------------
         # LAYER NAME
         # -------------------------
@@ -1013,6 +1036,7 @@ class RulerDialog(QDialog):
         self.show_bearing_check.toggled.connect(
             self.on_show_bearing_changed
         )
+        self.auto_snap_check.toggled.connect(self.on_auto_snap_changed)
 
         self.update_slider_labels()
         self.straight_button.setFocus()
@@ -1059,6 +1083,16 @@ class RulerDialog(QDialog):
         """Remember the bearing-label choice as soon as it changes."""
 
         save_show_bearing(checked)
+
+    def auto_snap(self):
+        """Whether new measurements should snap to visible vertices."""
+
+        return self.auto_snap_check.isChecked()
+
+    def on_auto_snap_changed(self, checked):
+        """Remember the auto-snap choice as soon as it changes."""
+
+        save_auto_snap(checked)
 
     # ---------------------------------------------------------
     # STYLE SETTINGS
@@ -1152,6 +1186,7 @@ class InteractiveRulerTool(QgsMapTool):
         self.layer_name = clean_layer_name(layer_name)
         self.units = current_units()
         self.show_bearing = current_show_bearing()
+        self.auto_snap = current_auto_snap()
 
         super().__init__(self.canvas)
 
@@ -1284,10 +1319,16 @@ class InteractiveRulerTool(QgsMapTool):
         """Map point under the cursor, snapped to a visible vertex.
 
         The filter rejects hidden layers and this plugin's own ruler
-        layers. Without a match the raw cursor position is used.
+        layers. Without a match the raw cursor position is used. When
+        auto-snap is off, the raw cursor position is returned and the
+        snap indicator is cleared.
         """
 
         canvas_pos = event.pos()
+
+        if not getattr(self, "auto_snap", DEFAULT_AUTO_SNAP):
+            self.clear_snap_indicator()
+            return self.toMapCoordinates(canvas_pos)
 
         try:
             self.snapper.setMapSettings(self.canvas.mapSettings())
@@ -1770,11 +1811,15 @@ class InteractiveRulerTool(QgsMapTool):
                     self.snapped_point(event), event.pos()
                 )
             else:
+                # Show the snap marker (and keep its state fresh) even
+                # before the first point is placed.
                 self.snapped_point(event)
                 self.hide_tooltip()
             return
 
         if not self.start_point:
+            # Hover-only feedback: update the snap marker but don't draw
+            # a measurement balloon until dragging starts.
             self.snapped_point(event)
             self.hide_tooltip()
             return
@@ -1981,6 +2026,9 @@ class InteractiveRulerPlugin:
             self.tool.layer_name = self.layer_name
             self.tool.units = dialog.units()
             self.tool.show_bearing = dialog.show_bearing()
+            self.tool.auto_snap = dialog.auto_snap()
+            if not self.tool.auto_snap:
+                self.tool.clear_snap_indicator()
 
         if result != QDialog.DialogCode.Accepted:
             return
