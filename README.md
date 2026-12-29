@@ -3,7 +3,8 @@
 An interactive measuring tool for QGIS 3.x and 4.x. Draw a straight line or a
 multi-point path on the map, and the plugin saves it as a styled ruler
 layer with direction arrows and a length label.
-Guideline short video
+
+## Short video guide
 
 https://github.com/user-attachments/assets/c02636fd-a849-4105-a8e8-fe2b4dd9659e
 
@@ -97,6 +98,7 @@ theme=...
 label_font_size=...
 line_width=...
 unit_system=...
+show_bearing=...
 auto_snap=...
 ```
 
@@ -142,9 +144,11 @@ Current version: **1.24**
   measurements and existing layers are unchanged. No balloon, layer-name,
   theme or snapping change. The bundled PDF manual remains version 1.22.
 - **1.22** – Added **automatic snapping to feature vertices** in visible
-  layers within a fixed 10 px screen tolerance. It is always on, applies
-  to straight-line end points and every path point, and ignores hidden
-  layers and rulers previously drawn by the plugin.
+  layers within a fixed 10 px screen tolerance. It was always on in 1.22
+  and 1.23; since 1.24 it is controlled by the **Auto snap** checkbox
+  (off by default). Applies to straight-line end points and every path
+  point, and ignores hidden layers and rulers previously drawn by the
+  plugin.
 - **1.21** – Declared QGIS 4 compatibility (`qgisMaximumVersion=4.99`), so
   the plugin is offered for both QGIS 3.x and QGIS 4.x. Qt enums are scoped,
   the `QAction` import works with Qt 5 and Qt 6, and label line-placement
