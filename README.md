@@ -3,9 +3,9 @@
 An interactive measuring tool for QGIS 3.x and 4.x. Draw a straight line or a
 multi-point path on the map, and the plugin saves it as a styled ruler
 layer with direction arrows and a length label.
-Guideline short video 
+Guideline short video
 
-<video src="https://github.com/user-attachments/assets/c02636fd-a849-4105-a8e8-fe2b4dd9659e" controls width="100%"></video>
+https://github.com/user-attachments/assets/c02636fd-a849-4105-a8e8-fe2b4dd9659e
 
 ![Interactive Ruler icon](icon.svg)
 
@@ -126,6 +126,14 @@ the settings reference and troubleshooting.
 
 Current version: **1.24**
 
+- **1.24** – Added an **Auto snap** checkbox below the Units box. When
+  checked, ruler points snap to the nearest feature vertex in visible
+  layers within a fixed 10 px screen tolerance; hidden layers and ruler
+  layers drawn by this plugin are ignored. When unchecked (default),
+  points stay exactly where clicked. The choice is remembered between
+  sessions and applies to straight-line and path measurements. No saved
+  label, layer-name or theme change. The bundled PDF manual remains
+  version 1.22.
 - **1.23** – Added an optional bearing line under the length in saved
   straight-line labels, with one decimal and a real degree symbol,
   for example `10 km` / `(50.0°)`. The **Show bearing** checkbox at the
