@@ -4,7 +4,7 @@ An interactive measuring tool for QGIS 3.x and 4.x. Draw a straight line or a
 multi-point path on the map, and the plugin saves it as a styled ruler
 layer with direction arrows and a length label.
 Guideline short video 
-https://github.com/user-attachments/assets/cf1fd25f-72c5-43d3-a130-633ff410d12c
+<video src="https://github.com/user-attachments/assets/cf1fd25f-72c5-43d3-a130-633ff410d12c" controls width="100%"></video>
 
 ![Interactive Ruler icon](icon.svg)
 
