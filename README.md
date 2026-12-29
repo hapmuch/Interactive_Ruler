@@ -5,7 +5,7 @@ multi-point path on the map, and the plugin saves it as a styled ruler
 layer with direction arrows and a length label.
 Guideline short video 
 
-<video src="https://github.com/user-attachments/assets/c02636fd-a849-4105-a8e8-fe2b4dd9659e"></video>
+<video src="https://github.com/user-attachments/assets/c02636fd-a849-4105-a8e8-fe2b4dd9659e" controls width="100%"></video>
 
 ![Interactive Ruler icon](icon.svg)
 
